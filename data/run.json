@@ -1,6 +1,6 @@
 {
- "run_at": "2026-11-21T08:44+00:00",
- "today": "2026-11-21",
+ "run_at": "2026-11-28T09:25+00:00",
+ "today": "2026-11-28",
  "sources": [
   {
    "key": "faa",
@@ -13,7 +13,7 @@
    "key": "reed",
    "name": "Reed",
    "ok": true,
-   "listed": 242,
+   "listed": 241,
    "note": ""
   },
   {
@@ -27,22 +27,22 @@
    "key": "insight",
    "name": "Insight Employment",
    "ok": true,
-   "listed": 24,
+   "listed": 22,
    "note": ""
   }
  ],
  "summary": {
   "job": {
-   "active": 64,
-   "new": 14,
-   "strong": 20,
+   "active": 59,
+   "new": 9,
+   "strong": 18,
    "closing_soon": 0
   },
   "apprenticeship": {
-   "active": 45,
-   "new": 12,
+   "active": 44,
+   "new": 8,
    "strong": 2,
-   "closing_soon": 8
+   "closing_soon": 7
   },
   "sources_ok": 4,
   "sources_failed": []
@@ -54,8 +54,7 @@
   "Wind and renewables: 1 page(s) read",
   "20 searches read",
   "Rapier Employment: 0 listed",
-  "Insight Employment: 24 listed",
-  "Couldn't read https://insightemployment.co.uk/dir/job/admin-assistant/: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14577",
+  "Insight Employment: 22 listed",
   "Couldn't read https://insightemployment.co.uk/dir/job/import-export-administrator/: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14556",
   "Couldn't read https://insightemployment.co.uk/dir/job/7-5t-delivery-driver/: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14582"
  ]
