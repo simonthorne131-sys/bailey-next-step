@@ -69,8 +69,11 @@ def test_contracts_and_age_and_gcse():
     assert "Contract" not in results("Warehouse Operative", "No zero hours contracts here")
     assert results("Apprentice", "Minimum age is 21", "apprenticeship")["Age"] == "not_met"
     assert results("Apprentice", "Minimum age 17", "apprenticeship")["Age"] == "met"
+    assert results("Apprentice", "Minimum age 18", "apprenticeship")["Age"] == "met"
+    assert results("Apprentice", "Minimum age 20", "apprenticeship")["Age"] == "check"  # inside the age band: can't tell
     assert results("Apprentice", "GCSE English and Maths at grade 4 or above", "apprenticeship")["GCSE Maths"] == "met"
-    assert results("Apprentice", "GCSE Maths grade 6 required", "apprenticeship")["GCSE Maths"] == "not_met"
+    assert results("Apprentice", "GCSE English and Maths at grade C", "apprenticeship")["GCSE English"] == "met"
+    assert results("Apprentice", "GCSE Maths grade 6 required", "apprenticeship")["GCSE Maths"] == "check"
     assert results("Apprentice", "GCSE Science grade 4", "apprenticeship")["GCSE Science"] == "check"
 
 
@@ -141,9 +144,23 @@ def test_apprenticeship_categories_put_electrical_first():
     assert cat("Footwear Apprentice", "Footwear manufacturer (level 2)") == "Other"
 
 
-def test_one_gcse_grade_short_is_worth_asking_not_a_block():
+def test_gcse_above_a_pass_is_worth_asking_not_a_block():
     assert results("Apprentice", "GCSE Maths grade 5 required", "apprenticeship")["GCSE Maths"] == "check"
-    assert results("Apprentice", "GCSE Maths grade 6 required", "apprenticeship")["GCSE Maths"] == "not_met"
+    assert results("Apprentice", "GCSE Maths grade 6 required", "apprenticeship")["GCSE Maths"] == "check"
+    no_pass = dict(PROFILE, gcse={"maths": False, "english": True, "science": None})
+    r = {c["label"]: c["result"] for c in requirement_checks("Apprentice", "GCSE Maths grade 4 required", no_pass, "apprenticeship")}
+    assert r["GCSE Maths"] == "not_met"
+
+
+def test_public_profile_holds_no_exact_age_or_grades():
+    # 1 Dec 2026: the repo is public, so age is a band and GCSEs are pass yes/no.
+    assert "age" not in PROFILE
+    youngest, oldest = PROFILE["age_band"]
+    assert youngest < oldest
+    assert all(v in (True, False, None) for v in PROFILE["gcse"].values())
+    notes = " ".join(c["note"] for c in requirement_checks(
+        "Apprentice", "Minimum age 18. GCSE Maths and English grade 5 required. GCSE English needed.", PROFILE, "apprenticeship"))
+    assert "You're 1" not in notes and "You have 4" not in notes and "grade 4." not in notes
 
 
 def test_far_apprenticeship_is_capped_below_strong_but_sea_roles_are_not():

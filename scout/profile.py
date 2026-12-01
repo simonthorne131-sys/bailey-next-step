@@ -1,12 +1,13 @@
 """Matching criteria. Facts confirmed by Simon (27 Sep and 4 Oct 2026). No contact details,
 surname or health information belong in this file: the repository is public.
+Age and GCSEs are kept coarse on purpose (1 Dec 2026): an age band, and GCSE pass yes/no.
 Unknown facts stay None and are treated as 'check', never guessed."""
 import re
 
 PROFILE = {
-    "age": 19,
+    "age_band": (18, 20),                 # youngest, oldest (inclusive); same band as the minimum wage rate below
     "electrical_college_level": 3,       # Electrical Installation Level 3, college (not an NVQ)
-    "gcse": {"maths": 4, "english": 4, "science": None},
+    "gcse": {"maths": True, "english": True, "science": None},  # True = pass (grade 4 / C or above); None = not recorded
     "english_subject": None,              # Language / Literature not recorded
     "practical_electrical": True,         # college practicals: wiring, conduit, tray, test kit
     "electrical_industry_experience": False,
@@ -27,7 +28,7 @@ PROFILE = {
     "prefer_daytime": True,
     "prefer_routine": True,
     "prefer_quieter": True,
-    # Exact McDonald's rate not known. Simon (4 Oct 2026): below the adult £12.71, as he is 19.
+    # Exact McDonald's rate not known. Simon (4 Oct 2026): below the adult £12.71 rate.
     # £10.85 = 18-20 National Minimum Wage from April 2026. Shown as "roughly".
     "current_hourly": 10.85,
     "current_hourly_confirmed": False,

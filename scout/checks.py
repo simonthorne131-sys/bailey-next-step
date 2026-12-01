@@ -129,31 +129,37 @@ def requirement_checks(title: str, text: str, profile: dict, lane: str, starter_
         elif re.search(r"level\s*2.{0,45}electrical|electrical.{0,45}level\s*2", line, re.I) and "nvq" not in low:
             c.add("Electrical qualification", "met", "Asks for Level 2 electrical. You've gone further and achieved Level 3.")
 
-        # Age
+        # Age (the profile holds an age band, not an exact age)
         m = re.search(r"minimum age (?:is |of )?(\d+)|(?:must|need).{0,20}(?:aged?|over the age of|at least)\s*(\d+)|\b(\d{2})\s*\+?\s*(?:years? )?(?:or over|and over)", line, re.I)
         if m and not optional:
             age = int(next(g for g in m.groups() if g)) + (1 if "over the age of" in low else 0)
             if 16 <= age <= 30:
-                c.add("Age", "met" if profile["age"] >= age else "not_met", f"Minimum age {age}. You're {profile['age']}.")
+                youngest, oldest = profile["age_band"]
+                if youngest >= age:
+                    c.add("Age", "met", f"Minimum age {age}. You're old enough.")
+                elif oldest < age:
+                    c.add("Age", "not_met", f"Minimum age {age}. You're under that for now.")
+                else:
+                    c.add("Age", "check", f"Minimum age {age}. Check this against your age.")
 
-        # GCSEs
+        # GCSEs (the profile holds pass yes/no per subject; a pass is grade 4 / C or above)
         if re.search(r"\bGCSE", line, re.I):
             gm = re.search(r"grade\s*\(?\s*([4-9])|(?:minimum|at least)\s+(?:grade\s*)?([4-9])|\(\s*([4-9])\s*\)|grade\s*c\b|\b([4-9])\s*\(?c\)?\b", line, re.I)
             need = 4 if gm and not any(gm.groups()) else (int(next((g for g in gm.groups() if g), 4)) if gm else None)
             for subject in ("maths", "english", "science"):
                 if subject in low or (subject == "maths" and "mathematics" in low):
-                    have = profile["gcse"].get(subject)
-                    label = f"GCSE {subject.title()}"
+                    passed = profile["gcse"].get(subject)
+                    name = f"GCSE {subject.title()}"
                     if need is None:
-                        c.add(label, "met" if have else "check", f"Asks for GCSE {subject.title()}." + (f" You have grade {have}." if have else " Not recorded for you."))
-                    elif have is None:
-                        c.add(label, "check", f"Asks for GCSE {subject.title()} at grade {need}. Your grade isn't recorded.")
-                    elif have >= need:
-                        c.add(label, "met", f"Asks for GCSE {subject.title()} grade {need}. You have {have}.")
-                    elif have == need - 1 and not optional:
-                        c.add(label, "check", f"Asks for GCSE {subject.title()} grade {need}. You have {have}. Your Level 3 may count as equivalent, so it's worth asking.")
+                        c.add(name, "met" if passed else "check", f"Asks for {name}." + (" You have a pass." if passed else " Not recorded for you."))
+                    elif passed is None:
+                        c.add(name, "check", f"Asks for {name} at grade {need}. Your grade isn't recorded.")
+                    elif passed and need <= 4:
+                        c.add(name, "met", f"Asks for {name} grade {need}. You have a pass.")
+                    elif passed:
+                        c.add(name, "check", f"Asks for {name} grade {need}. Check your grade against this. If it's lower, your Level 3 may count as equivalent, so it's worth asking.")
                     else:
-                        c.add(label, "check" if optional else "not_met", f"Asks for GCSE {subject.title()} grade {need}. You have {have}.")
+                        c.add(name, "check" if optional else "not_met", f"Asks for {name} grade {need}. Not recorded as a pass for you.")
 
         # Other experience the advert insists on
         if (re.search(r"(?:must|essential|required|need).{0,80}experience|experience.{0,35}(?:essential|required)|minimum.{0,30}years|\d+\+?\s*years?'?\s*(?:of\s+)?experience", line, re.I)
