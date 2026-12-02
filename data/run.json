@@ -39,10 +39,10 @@
    "closing_soon": 0
   },
   "apprenticeship": {
-   "active": 44,
+   "active": 42,
    "new": 8,
-   "strong": 2,
-   "closing_soon": 7
+   "strong": 1,
+   "closing_soon": 10
   },
   "sources_ok": 4,
   "sources_failed": []
@@ -57,5 +57,6 @@
   "Insight Employment: 22 listed",
   "Couldn't read https://insightemployment.co.uk/dir/job/import-export-administrator/: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14556",
   "Couldn't read https://insightemployment.co.uk/dir/job/7-5t-delivery-driver/: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14582"
- ]
+ ],
+ "rescored_at": "2026-12-02T14:08+00:00"
 }
