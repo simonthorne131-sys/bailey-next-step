@@ -171,6 +171,37 @@ def test_far_apprenticeship_is_capped_below_strong_but_sea_roles_are_not():
     assert score(near)["score"] >= 75
 
 
+def test_a_level_asks_are_worth_asking_never_a_block():
+    # 2 Dec 2026: adverts asking for A Levels were shown with no flag. Invented snippets in the adverts' style.
+    advert = "Essential qualifications : \n GCSE in: \n Maths (grade C) \n A Level in: \n Maths (grade C) \n Physics (grade C)"
+    r = results("Engineering Apprentice", advert, "apprenticeship")
+    assert r["A Levels"] == "check"
+    assert results("Engineering Apprentice", "At least 48 UCAS points in A-levels (or equivalent) in Maths", "apprenticeship")["A Levels"] == "check"
+    assert results("Engineering Apprentice", "3 A Levels including Maths (grade ABB) required", "apprenticeship")["A Levels"] == "check"
+    assert not blocked(requirement_checks("Engineering Apprentice", advert, PROFILE, "apprenticeship"))
+    no_level3 = dict(PROFILE, electrical_college_level=None)
+    checks = requirement_checks("Engineering Apprentice", "A Levels in Maths and Physics required", no_level3, "apprenticeship")
+    assert {c["label"]: c["result"] for c in checks}["A Levels"] == "check"
+
+
+def test_a_level_bonus_and_lookalikes():
+    bonus = "Desirable qualifications : \n A Level in: \n Physics (grade C)"
+    a = next(c for c in requirement_checks("Engineering Apprentice", bonus, PROFILE, "apprenticeship") if c["label"] == "A Levels")
+    assert a["result"] == "check" and "bonus" in a["note"]
+    assert "A Levels" not in results("Vehicle Apprentice", "A Level 1 in Vehicle Maintenance is desirable", "apprenticeship")
+    assert "A Levels" not in results("Warehouse Operative", "A level of fitness is needed for lifting")
+    assert "A Levels" not in results("Engineering Apprentice", "No A Levels needed, just enthusiasm", "apprenticeship")
+    assert "A Levels" not in results("Engineering Apprentice", "Level 3 Electrical Installation would be an advantage", "apprenticeship")
+
+
+def test_a_level_ask_counts_as_an_evidence_gap():
+    base = "You will work in our workshop four days a week and study one day a week. "
+    plain = vac(lane="apprenticeship", title="Engineering Apprentice", category="Engineering", text=base + "A good attitude is needed.")
+    asks = vac(lane="apprenticeship", title="Engineering Apprentice", category="Engineering", text=base + "A Levels in Maths and Physics required.")
+    assert "Entry requirements" not in {c["label"] for c in plain["checks"]}
+    assert score(asks)["score"] < score(plain)["score"]
+
+
 def test_electrically_qualified_or_time_served_is_a_block():
     assert results("Junior Electrical Maintenance Engineer", "You will be electrically qualified with maintenance experience")["Electrical qualification"] == "not_met"
     assert results("Electrician's Mate", "Time-served electrician required")["Electrical qualification"] == "not_met"

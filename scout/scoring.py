@@ -63,7 +63,7 @@ def _career(v):
 
 def _evidence(v):
     text = f"{v['title']} {v.get('training') or ''}"
-    gaps = [c for c in v.get("checks", []) if c["result"] == "check" and re.search(r"experience|GCSE|qualification|certificate|Entry", c["label"])]
+    gaps = [c for c in v.get("checks", []) if c["result"] == "check" and re.search(r"experience|GCSE|A Levels|qualification|certificate|Entry", c["label"])]
     if ELECTRICAL.search(text):
         return (0.65 if gaps else 0.85), "Your Level 3 Electrical Installation and college practical work fit this."
     if v["lane"] == "apprenticeship":

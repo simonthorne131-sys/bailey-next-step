@@ -14,6 +14,10 @@ OPTIONAL = re.compile(
 ESSENTIAL_WORD = re.compile(r"\b(?:essential|required|requirement|must|need|needed|necessary|mandatory)\b", re.I)
 NEGATED = re.compile(r"\b(?:no|not|never|without)\b", re.I)
 LIFT_TRUCK = re.compile(r"forklift|reach truck|counterbalance|flt|mhe", re.I)
+# A Levels: capital A on purpose, so "a level of fitness" and "A Level 1 in ..." (a Level 1 course) don't count.
+A_LEVEL = re.compile(r"\bA[ -]?(?:[Ll]evels?|LEVELS?)\b(?!\s*\d)(?!\s+of\b)")
+NO_A_LEVEL = re.compile(r"\b(?:no|without|don.t need)\b.{0,15}\bA[ -]?levels?\b"
+                        r"|\bA[ -]?levels?\b.{0,25}\b(?:not|aren.t)\s+(?:required|needed|necessary)", re.I)
 
 ORDER = {"met": 0, "check": 1, "not_met": 2}
 
@@ -160,6 +164,17 @@ def requirement_checks(title: str, text: str, profile: dict, lane: str, starter_
                         c.add(name, "check", f"Asks for {name} grade {need}. Check your grade against this. If it's lower, your Level 3 may count as equivalent, so it's worth asking.")
                     else:
                         c.add(name, "check" if optional else "not_met", f"Asks for {name} grade {need}. Not recorded as a pass for you.")
+
+        # A Levels (added 2 Dec 2026). The profile records no A Levels, so an A Level ask is always
+        # 'check', never a block: a Level 3 college qualification is the same level and often accepted.
+        if A_LEVEL.search(line) and not NO_A_LEVEL.search(line):
+            if optional:
+                c.add("A Levels", "check", "A Levels are listed as a bonus here, not a must.")
+            elif (profile.get("electrical_college_level") or 0) >= 3:
+                c.add("A Levels", "check", "Asks for A Levels (or equivalent). A Levels aren't recorded for you. Your Level 3 college "
+                                           "qualification is at the same level, so it's worth asking if they'd accept it.")
+            else:
+                c.add("A Levels", "check", "Asks for A Levels (or equivalent). A Levels aren't recorded for you, so check what they'd accept.")
 
         # Other experience the advert insists on
         if (re.search(r"(?:must|essential|required|need).{0,80}experience|experience.{0,35}(?:essential|required)|minimum.{0,30}years|\d+\+?\s*years?'?\s*(?:of\s+)?experience", line, re.I)
