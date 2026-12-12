@@ -1,6 +1,6 @@
 {
  "note": "Google Doc ids for Bailey's drafted CVs and letters, by job id. Ids only; the docs are private to the shared Drive folder. Written by the CV routines.",
- "updated": "2026-12-07",
+ "updated": "2026-12-12",
  "docs": {
   "faa:VAC2000041637": {
    "cv": "1WKF3EX12ZTol6vMM4P7uS8E91xA5Aytkt8doFsb5O-0",
@@ -98,6 +98,10 @@
    "cv": "1TcJ2zdBX_c63NrFg582SjofGdR0fy74DDkN9YFZf6P8",
    "letter": "1z6nGsGIbvTT5jKFlTeQNd7NG2wIGfOocDTmHv1ptwR8"
   },
+  "faa:VAC2000064980": {
+   "cv": "1P8LKwRYYbi3KHTvVoTMDGwqCTqGvBmeZNpgy8DhkMMk",
+   "letter": "1hvBa4PQ6uCettDRfd9OFWrA7nkG0IHC4YIuijjj3fzc"
+  },
   "faa:VAC2000065116": {
    "cv": "1v5C322HGBuubWHJc3aOWbEYFVgCzK2CPuu3nZEtqOvI",
    "letter": "1K-TSGDkSstoim0N4X8wSVkeRRaHIgNK8q-HuMNBcv9U"
@@ -106,9 +110,17 @@
    "cv": "19aM2bDWIUnGiS2yg3GRCNwcv1kpb0czde1SPo5GO-Yk",
    "letter": "1_M0oBIbFxz5j1e39RYizqVT63ODMRRZuN2YTAOT4z2U"
   },
+  "faa:VAC2000065679": {
+   "cv": "170F-6G-Faz4u_uHtpjbnpT6b85rS10S7Pcdt83o1AWo",
+   "letter": "1HcRQy9ONFDzPtcySs4eR44PJi58Hcf-xy5ILLIfgmmY"
+  },
   "faa:VAC2000066108": {
    "cv": "1oPQExAmVrChpucb5tRQ5r_NuzN2Dv7_qMJET0BMXY1w",
    "letter": "1O2jMs2rW9JKXPdgwKKPSqvK8DNEJO68zgZCQ12LHZFg"
+  },
+  "faa:VAC2000066719": {
+   "cv": "1H08LYXT9dKG03_bGq7aKA_iQjsRJwpDVnLwtUJ49zBU",
+   "letter": "1KLzMcfI9ZsRqOlvnGNWjwSiHFDnl50LS6_BrTalpGgg"
   },
   "faa:VAC2000066921": {
    "cv": "11pQ7GaGJ7hWsSFyxU7NeMHpxN5G23zGKRYJJ_f7P04s",
@@ -117,6 +129,10 @@
   "faa:VAC2000067134": {
    "cv": "1t0VSLdH-Bri4fviPUXUtmQYuPydaO1jh5-x6u8rjrj8",
    "letter": "1dyvGHYva2YdSId0DZ6K4gtzGNawCJWoqpfWvDaiirQg"
+  },
+  "insight:14441": {
+   "cv": "1dq_bQnjQO8AgcF5FyYjBj3n-dPVzQn6-_DO33ZNOgvI",
+   "letter": "1uiMOa6VSzGc5l-3slwmV6Odr_KlN2d3L5XzDjGPbxeg"
   },
   "insight:14528": {
    "cv": "1JpVlCeqR382VxzUcM-4pE6ccfMIaadQFclKH2IceIfQ",
@@ -234,6 +250,10 @@
    "cv": "1Q0kw8R7hsFTVqU-sZ0edyu9Xd84pIpimRZfdVXsP0V8",
    "letter": "1eNmaMo3e9sTXKATPsYBgCms1Gj82Wc9BjsxauByve-c"
   },
+  "reed:57576024": {
+   "cv": "1CbccDnRsHj0FYQmx7XlmcbmV0J9Rhpti5nHIAcSiKt0",
+   "letter": "1P2Sgtc-hzB7CLOZsxMgb9vP79bPBym1pIa06RRXlwG0"
+  },
   "reed:57586213": {
    "cv": "1IZEY-Ftyh3crY4mBWH1sejWYCe5yZDq45zd_jxyThi4",
    "letter": "1rnziB96wRd-1NeO0ZZ1HiBtqJmQq9S5UfYbe3Mqm4p0"
@@ -241,6 +261,10 @@
   "reed:57592522": {
    "cv": "1iDbmp_181HrawmMyOrtT1kSJh0DTXDODQxreuKoegVI",
    "letter": "1e8FiEF0ni9gFgSRPRpj8ZSacNk4tcFJNbkpcDhjpTa0"
+  },
+  "reed:57615912": {
+   "cv": "12QyUwov6KYnW9S0E57LKL7532uRu_Aq3W8z5ZeA8qOE",
+   "letter": "1TN17EloeQxOll3MXX8QRs0O_YSF6F-15r0emTWjXGjs"
   },
   "reed:57628568": {
    "cv": "1DjWoaI9871aNZd5zp_HmnoOKrdkzAZoCSMifCrZgKSs",
