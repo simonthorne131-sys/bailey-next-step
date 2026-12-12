@@ -1,19 +1,19 @@
 {
- "run_at": "2026-12-05T09:45+00:00",
- "today": "2026-12-05",
+ "run_at": "2026-12-12T14:20+00:00",
+ "today": "2026-12-12",
  "sources": [
   {
    "key": "faa",
    "name": "GOV.UK Find an apprenticeship",
    "ok": true,
-   "listed": 76,
+   "listed": 82,
    "note": ""
   },
   {
    "key": "reed",
    "name": "Reed",
    "ok": true,
-   "listed": 252,
+   "listed": 251,
    "note": ""
   },
   {
@@ -33,16 +33,16 @@
  ],
  "summary": {
   "job": {
-   "active": 65,
-   "new": 19,
-   "strong": 18,
+   "active": 58,
+   "new": 6,
+   "strong": 19,
    "closing_soon": 0
   },
   "apprenticeship": {
-   "active": 45,
-   "new": 10,
-   "strong": 2,
-   "closing_soon": 7
+   "active": 49,
+   "new": 12,
+   "strong": 5,
+   "closing_soon": 10
   },
   "sources_ok": 4,
   "sources_failed": []
@@ -54,7 +54,6 @@
   "Wind and renewables: 1 page(s) read",
   "20 searches read",
   "Rapier Employment: 0 listed",
-  "Insight Employment: 26 listed",
-  "Couldn't read https://insightemployment.co.uk/dir/job/7-5t-delivery-driver/: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14582"
+  "Insight Employment: 26 listed"
  ]
 }
