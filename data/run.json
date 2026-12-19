@@ -1,19 +1,19 @@
 {
- "run_at": "2026-12-12T14:20+00:00",
- "today": "2026-12-12",
+ "run_at": "2026-12-19T06:54+00:00",
+ "today": "2026-12-19",
  "sources": [
   {
    "key": "faa",
    "name": "GOV.UK Find an apprenticeship",
    "ok": true,
-   "listed": 82,
+   "listed": 87,
    "note": ""
   },
   {
    "key": "reed",
    "name": "Reed",
    "ok": true,
-   "listed": 251,
+   "listed": 239,
    "note": ""
   },
   {
@@ -27,22 +27,22 @@
    "key": "insight",
    "name": "Insight Employment",
    "ok": true,
-   "listed": 26,
+   "listed": 25,
    "note": ""
   }
  ],
  "summary": {
   "job": {
-   "active": 58,
+   "active": 62,
    "new": 6,
    "strong": 19,
    "closing_soon": 0
   },
   "apprenticeship": {
    "active": 49,
-   "new": 12,
+   "new": 11,
    "strong": 5,
-   "closing_soon": 10
+   "closing_soon": 3
   },
   "sources_ok": 4,
   "sources_failed": []
@@ -54,6 +54,7 @@
   "Wind and renewables: 1 page(s) read",
   "20 searches read",
   "Rapier Employment: 0 listed",
-  "Insight Employment: 26 listed"
+  "Insight Employment: 25 listed",
+  "Couldn't read https://insightemployment.co.uk/dir/?post_type=job_listing&p=14592: HTTP 401 from https://insightemployment.co.uk/dir/wp-json/wp/v2/job-listings/14592"
  ]
 }
