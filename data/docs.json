@@ -1,6 +1,6 @@
 {
  "note": "Google Doc ids for Bailey's drafted CVs and letters, by job id. Ids only; the docs are private to the shared Drive folder. Written by the CV routines.",
- "updated": "2026-12-14",
+ "updated": "2026-12-19",
  "docs": {
   "faa:VAC2000041637": {
    "cv": "1WKF3EX12ZTol6vMM4P7uS8E91xA5Aytkt8doFsb5O-0",
@@ -141,6 +141,18 @@
   "faa:VAC2000067926": {
    "letter": "1d5UrHDE1CzteT46AP2IMIGZbx6zVnZcpqFjyPD2C5H0",
    "cv": "1A_RYKMSPA_2asMwRX7RGnblz0NXq5fYvF7ulduDFcWE"
+  },
+  "faa:VAC2000068416": {
+   "cv": "17OqXXmAe4m4MHFEFIYnjjWK7G9tWJfOVtcy03C5kmIc",
+   "letter": "1qcrMR4GReA-xpR3yj-FbzJAmZ6iTvms1n5urbs75i2A"
+  },
+  "faa:VAC2000068646": {
+   "cv": "1nQ4VwiifQuNt2Gd6Z_vFhEguafVPRnC99NBnT_ajlOM",
+   "letter": "1RPpNPpt3I9-JP0-TzeQJmYPSd6QDuFDSNxdddlsIcr4"
+  },
+  "faa:VAC2000069012": {
+   "cv": "1Vf3_Ze2WDjdgGWpaPQB5JjHivoFN3NYy5qF-VKaeKYY",
+   "letter": "1wZARtSh3__qoghMBwXYcgPKN8hgcYExZfNv9STZE534"
   },
   "insight:14441": {
    "cv": "1dq_bQnjQO8AgcF5FyYjBj3n-dPVzQn6-_DO33ZNOgvI",
@@ -294,6 +306,10 @@
    "cv": "1XUJpgBhKaj4uuZRTin2slVxggg-OZTtakHexHhNfMF0",
    "letter": "1t47_br6OnrVFqgU9EtBuOUCuloRSwWIwO2O-zEl1mBY"
   },
+  "reed:57662481": {
+   "cv": "1zDBLBbzJ5_54ZZQDV0xP1i1Q10MwHGyXXr9F-gcwUlg",
+   "letter": "1pCs47lbkYEskvNQyvPjwO3A3RGumE4c0q5soqN_Af7A"
+  },
   "reed:57664860": {
    "letter": "1QMBU4xTcqiTO1G1cpRlZytFT_iMMPvq977xhnUVOoY8",
    "cv": "1FCaeZe1Z_qHfIY9ecoP583pXPWCoNBB7VUkte8hyIPo"
@@ -301,6 +317,14 @@
   "reed:57671041": {
    "cv": "15CjYX1pbEX6ACJj3YPg4eJTBpqtT7bxOz8zDNs1ixKU",
    "letter": "1alpAdw70JlkqKbb62QXRHIfOFBr239i16TK9HgWlafQ"
+  },
+  "reed:57686272": {
+   "cv": "19MengN4jZ2M1fd4CP_FTIlhkF28yO1GJWF_e4n9hyMk",
+   "letter": "1L9A6cVXu-FOGJ-t_6SuyAU568dGBw_QlpB-j0H4W8As"
+  },
+  "reed:57697051": {
+   "cv": "1-q2gpPnITgoXzVTGbgHCyyDHF0_3kri2hv1wiUuJ4YI",
+   "letter": "1gNqCKj6S-jQ9GC_BrvasM2eLMyhyU9bQHyHOdVL-Fqc"
   }
  }
 }
