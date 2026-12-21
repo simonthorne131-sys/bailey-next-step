@@ -1,6 +1,6 @@
 {
- "run_at": "2026-12-19T06:54+00:00",
- "today": "2026-12-19",
+ "run_at": "2026-12-21T13:28+00:00",
+ "today": "2026-12-21",
  "sources": [
   {
    "key": "faa",
@@ -13,7 +13,7 @@
    "key": "reed",
    "name": "Reed",
    "ok": true,
-   "listed": 239,
+   "listed": 257,
    "note": ""
   },
   {
@@ -33,16 +33,16 @@
  ],
  "summary": {
   "job": {
-   "active": 62,
-   "new": 6,
-   "strong": 19,
+   "active": 68,
+   "new": 7,
+   "strong": 18,
    "closing_soon": 0
   },
   "apprenticeship": {
-   "active": 49,
-   "new": 11,
-   "strong": 5,
-   "closing_soon": 3
+   "active": 53,
+   "new": 5,
+   "strong": 6,
+   "closing_soon": 2
   },
   "sources_ok": 4,
   "sources_failed": []
