@@ -11,6 +11,11 @@ on:
     - cron: "41 7 * * 6"
     - cron: "41 8 * * 6"
     - cron: "41 9 * * 6"
+  # The Saturday 10:30 CV routine pushes a new time into this file when run.json is not dated today, because
+  # GitHub's schedule was late (12 Dec 2026). A push starts straight away. Added 21 Dec 2026.
+  push:
+    branches: [main]
+    paths: [data/search-request.txt]
   workflow_dispatch:
     inputs:
       mode:
@@ -32,11 +37,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Latest main, not the commit the run was queued on, so a run that waited its turn sees today's data.
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
 
       - name: Run only once per UK day
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
             today=$(TZ=Europe/London date +%F)
             last=$(python3 -c "import json;print(json.load(open('data/run.json')).get('today',''))" 2>/dev/null || true)
             if [ "$last" = "$today" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
