@@ -1,6 +1,6 @@
 {
  "note": "Google Doc ids for Bailey's drafted CVs and letters, by job id. Ids only; the docs are private to the shared Drive folder. Written by the CV routines.",
- "updated": "2026-12-19",
+ "updated": "2026-12-26",
  "docs": {
   "faa:VAC2000041637": {
    "cv": "1WKF3EX12ZTol6vMM4P7uS8E91xA5Aytkt8doFsb5O-0",
@@ -325,6 +325,30 @@
   "reed:57697051": {
    "cv": "1-q2gpPnITgoXzVTGbgHCyyDHF0_3kri2hv1wiUuJ4YI",
    "letter": "1gNqCKj6S-jQ9GC_BrvasM2eLMyhyU9bQHyHOdVL-Fqc"
+  },
+  "reed:57712420": {
+   "cv": "1CKkxw15AItDhKG2txch2zZh0OIsvP8cMvAcFXAddNc0",
+   "letter": "1Ibt5yWO6D4xiNRO3ozdctNsn-1a439KxOEpkRV3kyVU"
+  },
+  "reed:57708870": {
+   "cv": "1eeYX5geqjL-GtfC3XEGGlOxhoRuNkKgPmwZPvDH1d0g",
+   "letter": "1Yu0zMQnV3WbOL5OiSK3qISHjGXwMIOhpnC4uInaGDHA"
+  },
+  "reed:57566205": {
+   "cv": "1RDweeoWuVvqjybobvFsZL8dvaBilGWIEF4SlDCxjRFY",
+   "letter": "16-sKpN8mysS5CcNAQ8j_0l6eJ4mlGA_4UqNM_5v78T4"
+  },
+  "reed:57675211": {
+   "cv": "1RiA0hk1K1ebCoetqEzV-lshSmtHse69CAVNZqG5Qgy4",
+   "letter": "1vzdrA25HF9qPQtP-hoN972o3Cud5DRJnLwMce7p9wYM"
+  },
+  "faa:VAC2000069596": {
+   "cv": "15Zn5OsKTYYS0wk_xkJZTKVd7k0LdYJhxAgjaIqiH8e0",
+   "letter": "1Ci1XIgDTNLj4ekgQA0Djk-K-qpMPWErottnN5xGZ_nU"
+  },
+  "faa:VAC2000068270": {
+   "cv": "1AOg3soPpy_yJPAfIqbaCQRRYT9J6Imk-O1HO4Ocg9kI",
+   "letter": "1tVkod2I692TZvMf1EX46n9l2hO-2UH5_UgcNuR1ZVcI"
   }
  }
 }
